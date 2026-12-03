@@ -39,31 +39,27 @@ export default function Hero({ onScheduleCall }) {
       <div className="absolute bottom-0 right-1/4 w-100 bg-fuchsia-500/10 rounded-full blur-[120px] -z-10" />
 
       <div className="container-custom relative z-10 w-full">
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 items-center lg:items-stretch">
           {/* Visual - Founder Showcase */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative lg:ml-auto max-w-lg w-full order-1 lg:order-2 mt-8 sm:mt-12 lg:mt-0"
+            className="relative lg:ml-auto max-w-lg w-full order-1 lg:order-2 mt-8 sm:mt-12 lg:mt-0 lg:h-full"
           >
             <div 
-              className="relative z-10 rounded-[44px] sm:rounded-[48px] overflow-hidden shadow-2xl shadow-cyan-500/20 p-2 sm:p-2.5 transition-all duration-700 hover:shadow-cyan-500/30 group" 
+              className="relative z-10 rounded-[44px] sm:rounded-[48px] overflow-hidden p-2 sm:p-2.5 transition-all duration-700 group lg:h-full" 
               style={{ background: 'var(--bg-glass)', border: '1px solid var(--border-subtle)' }}
             >
-              <div className="rounded-[36px] sm:rounded-[40px] overflow-hidden aspect-[4/4.8] lg:aspect-[4/5] relative bg-slate-950/60">
+              <div className="rounded-[36px] sm:rounded-[40px] overflow-hidden aspect-[4/4.8] lg:aspect-auto lg:h-full relative bg-slate-950/60">
                 <img
                   src={founderImage}
                   alt="Vasudev Sharma — Founder of G-One Media"
-                  className="w-full h-full object-cover profile-crop opacity-95 group-hover:scale-105 transition-transform duration-700 ease-out"
+                  className="w-full h-full lg:absolute lg:inset-0 object-cover profile-crop group-hover:scale-105 transition-transform duration-700 ease-out"
                   onError={(e) => {
                     e.target.src = `${import.meta.env.BASE_URL}Vasudev.jpeg`.replace(/\/+/g, '/')
                   }}
                 />
-                
-                {/* Gradient vignette overlays */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/15 pointer-events-none" />
-                <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-transparent to-black/25 pointer-events-none" />
 
                 {/* Top Badge: Role / Availability */}
                 <div className="absolute top-4 left-4 sm:top-5 sm:left-5 px-3.5 py-1.5 rounded-full bg-black/75 backdrop-blur-md border border-white/15 flex items-center gap-2 shadow-lg z-20">
@@ -101,10 +97,6 @@ export default function Hero({ onScheduleCall }) {
                 </Link>
               </div>
             </div>
-
-            {/* Decorative elements */}
-            <div className="absolute -inset-8 bg-fuchsia-500/20 blur-[100px] -z-10 opacity-60 animate-pulse" />
-            <div className="absolute top-1/2 -right-8 w-40 h-40 bg-cyan-500/20 blur-[80px] -z-10 pointer-events-none" />
           </motion.div>
 
           {/* Content - Second on Mobile */}
